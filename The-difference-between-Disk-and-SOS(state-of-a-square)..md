@@ -29,5 +29,5 @@ Though sos solves much of the problem, we still need Disk class for some situati
 sos is a state while disk is a thing. sos should not be treated like stuff. For this purpose, use disk instead.
 
 Explanatory examples:
-- sog is a state and so is a collection of sos, not of disk because a collection of things is also a thing. 
+- sog is a state and so is a collection of sos, not of disks, because a collection of things is also a thing. 
 - put sos on a game board is nonesense, put a disk instead.
