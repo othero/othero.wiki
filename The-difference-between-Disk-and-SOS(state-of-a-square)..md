@@ -30,4 +30,4 @@ sos is a state while disk is a thing. sos should not be treated like stuff. For 
 
 Explanatory examples:
 - sog is a state and so is a collection of sos, not of disks, because a collection of things is also a thing. 
-- put sos on a game board is nonesense, put a disk instead.
+- Putting sos on a game board is nonsense, put a disk instead.
