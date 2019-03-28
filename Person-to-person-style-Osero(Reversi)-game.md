@@ -36,7 +36,7 @@ WINNER: DARK
 # Prerequisite
 
 - Python(3 or higher) installed.
-- One of your friends to play together.
+- You have a friend to play together.
 
 # How to play
 
