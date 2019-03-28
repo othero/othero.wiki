@@ -1,6 +1,31 @@
 There is an Osero game implemented using the libraries of the othero project. Although the size of the game board is currently 4x4, it will be extended.
 
+# Screen shot
 
+```
+LIGHT> (2, 0)
++-+-+-+-+
+| |o|o|o|
+| |o|o|o|
+|o|o|o|o|
+|x|x|x|x|
++-+-+-+-+
+DARK> (1, 0)
++-+-+-+-+
+| |o|o|o|
+|x|o|o|o|
+|x|x|o|o|
+|x|x|x|x|
++-+-+-+-+
+DARK> (0, 0)
++-+-+-+-+
+|x|o|o|o|
+|x|x|o|o|
+|x|x|x|o|
+|x|x|x|x|
++-+-+-+-+
+WINNER: DARK
+```
 
 # Game specification
 
@@ -15,7 +40,7 @@ There is an Osero game implemented using the libraries of the othero project. Al
 
 # How to play
 
-Decide which of you put a disk first, that is, put a dark disk. The other will put a light disk. Note that when the size of the board is 4x4, the dark player can always win.
+Decide which of you put a disk first, that is, put a dark disk. The other will put a light disk. Note that when the size of the board is 4x4, the light player can always win.
 
 Enter the following command to start the game.
 
