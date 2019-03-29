@@ -1,1 +1,2 @@
-# 
+# core.py
+## Class Disk
