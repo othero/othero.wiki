@@ -1,7 +1,3 @@
-<img src="https://qiita-image-store.s3.amazonaws.com/0/126131/75f1a8a5-8872-ca05-4285-8269f37526ef.png"/>
-
-(引用元: [A successful Git branching model >> nvie.com](https://nvie.com/posts/a-successful-git-branching-model/))
-
 # ブランチ
 
 git flowでは、
@@ -12,7 +8,7 @@ git flowでは、
 - feature
 - hotfix
 
-というように、ブランチを分けて開発を進める[*](#参考)。ブランチを切り替える時には、commit前の変更をgit stashコマンドで一時保存しておく[*](#git-stashコマンド)。そうしないと、切り替える時に変更が上書きされることがある。
+というように、ブランチを分けて開発を進める[*](#参考)。
 
 ## ブランチ名
 
@@ -31,35 +27,6 @@ releaseにバグが見つかった場合には、hotfixブランチを切るの�
 1. ローカルで、featureブランチをdevelopブランチから切る
 2. featureブランチをGitHubに上げ、featureブランチのupstreamブランチ[*](#upstreamブランチ)を設定する
 
-### 例
-
-例えば、feature/Aブランチを作るときは、
-
-まずは手順1を行う。
-
-```shell
-git checkout -b feature/A     # feature/Aブランチを作り、checkoutする
-git pull -f develop           # developブランチと同じ状態にする
-```
-
-次に手順2を行う。
-
-```shell
-# feature/AブランチをGitHubに上げ、新しく作られたリモートブランチをローカルのfeature/Aブランチのupstreamブランチとして設定する
-git push -u origin feature/A  
-```
-
-### 注意
-
-developブランチからfeatureブランチを切る時には、
-
-```shell
-git checkout develop
-git pull
-```
-
-を実行して、developブランチを最新の状態に更新するのを忘れないように。
-
 ## ブランチの取り込み
 
 既にfeatureの開発ブランチがリモートにあり、それに参加する場合などに行う。
@@ -69,24 +36,6 @@ git pull
 1. リモートブランチをfetchして、リモートトラッキングブランチを作る
 2. リモートトラッキングブランチから、ローカルブランチを切る
 3. ローカルブランチのupstreamブランチ[*](#upstreamブランチ)を設定する
-
-### 例
-
-例えば、リモートレポジトリoriginのfeature/Aブランチをローカルに取り込むときは、
-
-手順1と2は、一度に行える。
-
-```shell
-# リモートトラッキングブランチを作り、そこからローカルブランチを作る
-git checkout -b feature/A origin/feature/A
-```
-
-次に手順3を行う。
-
-```shell
-# upstreamブランチを設定する
-git branch -u origin/feature/A feature/A
-```
 
 ## ブランチ間操作
 
@@ -112,30 +61,8 @@ git branch -u origin/feature/A feature/A
 
 #### 手順
 
-1. feature/Bブランチをdevelopブランチにmerge
-2. developブランチをfeature/Aブランチにmerge
-
-#### 例
-
-まず手順1から始める。
-
-```shell
-git push origin feature/B  # feature/BブランチをGitHubに上げる
-```
-
-GitHubでfeature/Bブランチからdevelopブランチにpull requestする。その後、承認とmergeを行う。
-
-```shell
-git branch -d feature/B     # feature/Bブランチを削除する
-git push origin :feature/B  # feature/BブランチをGitHub上から削除する
-```
-
-次に手順2を行う。
-
-```shell
-git checkout feature/A   # feature/Aブランチに入る
-git pull origin develop  # developブランチをmergeする
-```
+1. feature/Bブランチをdevelopブランチにmergeする
+2. developブランチをfeature/Aブランチにmergeする
 
 #### 備考
 feature/Bブランチは、developブランチにmergeした後に開発を続けても良いし、止めても良い。
@@ -147,27 +74,18 @@ feature/Bブランチは、developブランチにmergeした後に開発を続�
 
 #### 手順
 
-1. feature/Bブランチをfeature/Aブランチにmerge、もしくは、feature/Bブランチのcommitをfeature/Aブランチからcherry-pick
-
-#### 例
-
-```shell
-git checkout feature/A  # feature/Aブランチに入る
-git merge feature/B     # feature/Bブランチをmergeする
-```
+1. feature/Bブランチをfeature/Aブランチにmergeする
 
 #### 備考
 feature/Bブランチは、feature/Aブランチにmergeした後に消しては<em>ならない</em>。というのも、そこで消してしまうと、feature/Bブランチはfeature/Aブランチに取り込まれたことになり、feature同士の独立性が保たれないからだ。
 
-feature/Bブランチは、開発を続けるかdevelopにmergeしてから消す。とはいえ、developにmergeしてから消す、すなわち開発が終わっているなら、feature/B -> develop -> feature/Aの方法で対処する方が良い。こちらの方が意味的に自然。
-
-mergeもしくはcherry-pickと書いたが、feature同士の独立性を考えるとmergeの方が良いかも。また、merge commitのコメントでは、feature/Bのどの機能が必要だったのかを詳しく書く。
+feature/Bブランチは、開発を続けるかdevelopにmergeしてから消す。とはいえ、developにmergeしてから消す、すなわち開発が終わっているなら、feature/B -> develop -> feature/Aの方法で対処する方が良い。こちらの方が意味的に自然。また、merge commitのコメントでは、feature/Bのどの機能が必要だったのかを特に詳しく書く。
 
 絶対にやってはいけないのは、rebaseを使うことだ。rebaseを使うと、commitのネットワークは以下のようになる。
 
 ![feature_B->feature_A(rebase).png](https://qiita-image-store.s3.amazonaws.com/0/126131/75496834-ba55-2e09-ec80-70d280c85792.png)
 
-見てわかるように、feature/Aはdevelopから切られたブランチではなくなっている。一見良さげだが、これを繰り返すとブランチが乱立して収拾がつかなくなる。featureブランチは、あくまでdevelopブランチから別れたブランチでなければならない。このように決めることで、開発がスムーズに進む。時として、制約は自由をもたらすのだ。
+見てわかるように、feature/Aはdevelopから切られたブランチではなくなっている。featureブランチは、あくまでdevelopブランチから別れたブランチでなければならない。
 
 ### 注意
 この他にも、feature/Bブランチの内容をfeature/Aブランチにコピーすることが考えられるが、これは避けた方が良い。というのも、feature/Aブランチの内容とfeature/Bブランチの内容が混ざったcommitをfeature/Aブランチにすることになりかねないからだ。こうなると、feature同士の独立性が破綻する。
@@ -179,6 +97,8 @@ commitは、意味的なまとまりと構造的なまとまりの両方を考�
 ## Commitの署名
 
 commitにはgpg鍵で署名をする[*](#参考)。署名がきちんとできているかは、GitHubの画面でVerifiedと表示されるかで判断できる。
+
+**[重要] gpg鍵で署名していないcommitはmasterやdevelopへのpull requestで弾かれる。**
 
 ## Commitメッセージ
 
@@ -227,7 +147,7 @@ git revert <commit id>
 git push
 ```
 
-でcommitを打ち消すcommitを作ることによって、擬似的にcommitを取り消す[*](#git-push--fコマンド)。
+でcommitを打ち消すcommitを作ることによって、擬似的にcommitを取り消す。
 
 # Pull request
 
@@ -235,132 +155,11 @@ git push
 
 タイトルの方は、pull requestの時点ではリンクにならない。だが、pull requestをmergeするときのメッセージの一行目になり、そこではリンクとなるのでこうしている。
 
+masterやdevelopへのpull requestをmergeするには、一人以上の人の承認(approveなreview)が必要なので、誰かにお願いする。
+
 # 自動テスト
 
-CircleCIやtravisなどの自動テストができるツールを導入する。そして、push時などに自動でテストが走るようにする。これにより、GitHubのブランチ(特に、mainブランチ)にバグが入り込んだ時に、いち早く発見できる。
-
-ただし、これはあくまでセーフティーネットとしての利用にとどめる。つまり、push前には必ずテストを実行するようにする。
-
-# その他
-
-## upstreamブランチ
-
-ローカルブランチは、一つのリモートブランチと関連づけることができる。このリモートブランチをupstreamブランチという。
-
-### 確認方法
-
-あるブランチがどのリモートブランチと対応しているかは、`git branch --vv`コマンドで確認できる。
-
-例えば`git branch --vv`コマンドの結果が
-
-```
-hoge       10b2c33 [origin/fuga]
-```
-
-の場合、ローカルブランチhogeは、リモートリポジトリoriginのリモートブランチfugaと対応していると理解する。
-
-正確には、ここで出ているorigin/fugaはリモートトラッキングブランチを表している。リモートトラッキングブランチというのは、リモートブランチの内容をローカルに保存してあるブランチのことで、git fetchコマンドで更新されるブランチ。その名前が`<remote repository>/<remote branch>`なので、そこからリモートリポジトリ名とリモートブランチ名が分かる。
-
-他にも、`.git/config`ファイルを見ても分かる。
-
-例えば、
-
-```:.git/confg
-[branch "hoge"]
-	remote = origin
-	merge = refs/heads/fuga
-```
-
-という内容であった場合、ローカルブランチhogeはリモートリポジトリoriginのfugaブランチと対応していると分かる。
-
-### 設定方法
-
-upstreamブランチを設定する方法は、
-
-- git branch -uコマンドを使う
-- git push -uコマンドを使う
-
-の二つがよく使われる。git branchを使う方法は、ローカルブランチに既存のリモートブランチを対応させる時に使う。
-
-例えば、ローカルブランチhogeをリモートリポジトリoriginのブランチfugaに対応させるには、
-
-```shell
-git fetch origin fuga # リモートトラッキングブランチを作成/更新する
-git branch -u origin/fuga hoge
-```
-
-とする。
-
-一方、git pushを使う方法は、リモートリポジトリに新しくブランチを作る時に使う。
-
-例えば、ローカルブランチfugaをもとにして、リモートリポジトリoriginにhogeブランチを新規作成し、それをfugaと対応づけるには、
-
-```shell
-git push -u origin fuga:hoge
-```
-
-とする。
-
-通常は、ローカルブランチとリモートブランチの名前は同じにする。その場合には多少省略できて、
-
-```shell
-git push -u <remote repository> <branch name>
-```
-
-で良い。
-
-## GitHub上のリモートブランチの削除
-
-GitHub上のリモートブランチを削除するには、
-
-```shell
-git push origin :<branch name>
-```
-
-とする。
-
-`:<branch name>`はrefspecsと呼ばれるもの[*](#参考)で、`<src>:<dst>`という意味である。この場合は、`<src>`が空なので`<dst>`も空になる。そのため、リモートブランチは削除される。
-
-## git push -fコマンド
-
-ローカルブランチをGitHubに上げた後にcommitをやり直したい時、通常はgit revertコマンドを使って、commitを打ち消すcommitを作ることで対処する。しかし、GitHub上のリモートブランチに誰も触っていないことが確実なら、git pullコマンドでもcommitの変更を行える。
-
-例えば、ローカルブランチをGitHubに上げた後に、直前のcommitを取り消したいと思ったら、
-
-```shell
-git reset --soft HEAD^
-git push -f
-```
-
-を実行することで、ローカルブランチに加えて、GitHub上のリモートブランチも変更することができる。
-
-ただし、変更するcommitが含まれているGitHub上のリモートブランチを、誰かがpullしていたりする時には使ってはならない。これを実行すると、その人のローカルブランチとGitHub上のリモートブランチの整合性を壊すことになるからだ。そのため、使用するときは十分に注意する。
-
-## git stashコマンド
-
-あるブランチの開発中に、別のブランチの手直しをしたくなった時には、git stashコマンドを使ってcommit前の変更を退避させる必要がある。そうしないと、他のブランチに切り替えた時に変更が失われることがあるからだ。
-
-例えば、feature/Aブランチの開発中にfeature/Bブランチに手を加えたくなったときは、
-
-```shell
-git stash save -u  # feature/Aブランチのcommit前の変更を退避する
-git checkout feature/B  # feature/Bブランチに入る
-...                     # feature/Bブランチで作業をする
-git checkout feature/A  # feature/Aブランチに戻る
-git stash pop      # feature/Aブランチの状態を復元する
-```
-
-というようにする。
-
-ここで、git stashコマンドに`-u`オプションをつけるのを忘れないこと。このオプションで、indexに登録前の(ie. untrackedな)変更も退避することを支持している。オプションをつけ忘れると、indexに登録されていない変更は失われるかもしれない。そして、そうやって失った変更は復元することができないので、もう一度書き直すしかなくなる(実体験)。
-
-一部のファイルだけ退避させたい場合は、
-
-```shell
-git stash push -u <filename>
-```
-
-とする。
+CircleCIを導入しているが、これはあくまでセーフティーネットとしての利用にとどめる。つまり、push前には必ずテストを実行するようにする。
 
 # 参考
 - git flow
