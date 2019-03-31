@@ -18,7 +18,7 @@ Disk(色)をSOS(数字)に変更します。
 # core/pos.py
 from othero.core import types
 
-__POS_STEPSで1ステップあたりの移動量(座標変化量)が決められています。
+__POS_STEPSで1ステップあたりの移動量(座標変化量)が決められています。~
 例えば、types.Direction.UP   : (-1,  0),など。
 
 ### def advance_pos(pos, direction, nsteps=1):
